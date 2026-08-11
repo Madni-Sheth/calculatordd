@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Box Cost Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="#top">Alvi <span>Packaging</span></a><div class="header-note">Corrugated box costing</div><a class="outline-button" href="#calculator">Calculator</a></header>
+  <main id="top">
+    <section class="hero"><p class="eyebrow">Free calculator · no sign-up</p><h1>Cost your box<br><em>before you quote it.</em></h1><p class="intro">Put in the carton, board and paper rates you actually use. The calculator works out board weight and paper cost, sheet by sheet.</p></section>
+    <section class="calculator" id="calculator">
+      <div class="calc-heading"><div><p class="eyebrow">Corrugated box cost calculator</p><h2>Your box, costed to the gram.</h2></div><p>Paper-only cost, with an optional conversion rate and margin.</p></div>
+      <div class="calc-grid">
+        <div class="controls">
+          <section class="step"><div class="step-number">1</div><div class="step-body"><h3>Box size</h3><p>Inside dimensions of the finished carton.</p><div class="dimension-grid">
+            <label>Length<input id="length" type="number" min="0.1" step="0.1" value="18"></label>
+            <label>Width<input id="width" type="number" min="0.1" step="0.1" value="12"></label>
+            <label>Height<input id="height" type="number" min="0.1" step="0.1" value="12"></label>
+          </div><div class="segmented" id="units"><button class="active" data-unit="in">Inches</button><button data-unit="cm">cm</button><button data-unit="mm">mm</button></div></div></section>
+          <section class="step"><div class="step-number">2</div><div class="step-body"><h3>Board</h3><div class="field-row"><label>Ply<div class="segmented" id="plies"><button class="active" data-ply="3">3-Ply</button><button data-ply="5">5-Ply</button><button data-ply="7">7-Ply</button></div></label><label>Flute<select id="flute"><option value="A">A-Flute</option><option value="B">B-Flute</option><option value="C" selected>C-Flute</option><option value="E">E-Flute</option><option value="F">F-Flute</option><option value="BC">BC-Flute</option><option value="EB">EB-Flute</option></select></label></div><p id="plyDescription" class="subtle"></p></div></section>
+          <section class="step"><div class="step-number">3</div><div class="step-body"><div class="paper-heading"><div><h3>Paper</h3><p>Use your last buying rate.</p></div><button id="simpleView" class="text-button">Simple view</button></div><div id="paperFields"></div></div></section>
+          <section class="step"><div class="step-number">4</div><div class="step-body"><h3>Quantity</h3><div class="field-row options"><label>Number of boxes<div class="suffix-input"><input id="quantity" type="number" min="1" step="1" value="1000"><span>pcs</span></div></label><label>Conversion cost per kg<input id="conversion" type="number" min="0" step="0.1" value="0"></label><label>Margin<div class="suffix-input"><input id="margin" type="number" min="0" step="0.1" value="0"><span>%</span></div></label><label>Currency<select id="currency"><option value="Rs">PKR (Rs)</option><option value="$">USD ($)</option><option value="€">EUR (€)</option><option value="£">GBP (£)</option></select></label></div></div></section>
+        </div>
+        <aside class="results"><p class="eyebrow">Estimated paper cost</p><div class="cost" id="costPerBox">Rs&nbsp;0.00</div><p id="specLine" class="spec-line"></p><div class="result-pair"><div><span>Board weight</span><strong id="boardWeight">0 g</strong><small>per box</small></div><div><span>Order value</span><strong id="orderValue">Rs&nbsp;0</strong><small id="quantityLabel">0 boxes</small></div></div><button id="copyWhatsApp" class="primary-button">Copy for WhatsApp</button><div class="geometry"><h3>Board geometry</h3><div><span>Cut size (blank)</span><strong id="cutSize"></strong></div><div><span>Deckle / reel width</span><strong id="deckle"></strong></div><div><span>Flute take-up</span><strong id="takeup"></strong></div></div></aside>
+      </div>
+      <section class="breakdown"><div><p class="eyebrow">Paper breakdown</p><h3>Every sheet in the stack, outer to inner.</h3></div><div class="table-wrap"><table><thead><tr><th>Sheet</th><th>GSM</th><th>g / box</th><th>Total kg</th><th>Cost</th></tr></thead><tbody id="breakdownBody"></tbody><tfoot id="breakdownFoot"></tfoot></table></div><p class="fine-print">Paper only, unless you add a conversion rate. Real consumption also depends on reel width, trim and process waste.</p></section>
+    </section>
+    <section class="footnote"><p class="eyebrow">Built for corrugated</p><h2>Costing that starts with the board.</h2><p>A simple, standalone remake of the calculator experience. Change any input to recalculate instantly.</p></section>
+  </main>
+  <footer>Alvi Packaging <span>·</span> Box Cost Calculator</footer>
+  <script src="app.js"></script>
+</body>
+</html>
